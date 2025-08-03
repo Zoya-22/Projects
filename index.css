@@ -1,0 +1,127 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #f8e1f4 0%, #e1f0fa 100%);
+    font-family: 'Comic Neue', cursive;
+    overflow: hidden;
+}
+
+.calculator {
+    background-color: #fff5f8;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 340px;
+    border: 2px solid #ffd1dc;
+    animation: fadeIn 1s ease-in;
+}
+
+#display {
+    width: 100%;
+    height: 60px;
+    background-color: #f0f8ff;
+    border: 2px solid #d4e4ff;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    font-size: 26px;
+    text-align: right;
+    color: #4a4a4a;
+    box-sizing: border-box;
+    font-family: 'Comic Neue', cursive;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 15px;
+    font-size: 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffecf0;
+    color: #5c5c5c;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button:hover {
+    background-color: #ffd1dc;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+    background-color: #ffb6c1;
+    transform: scale(0.95);
+}
+
+/* Heart-shaped hover effect */
+button::after {
+    content: '♥';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 20px;
+    color: #ff99aa;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+button:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+}
+
+/* Specific button styles */
+button:nth-child(1), button:nth-child(19) {
+    background-color: #e0f0ff;
+}
+button:nth-child(1):hover, button:nth-child(19):hover {
+    background-color: #b3d8ff;
+}
+button:nth-child(4), button:nth-child(8), button:nth-child(12), button:nth-child(16) {
+    background-color: #f0e4ff;
+}
+button:nth-child(4):hover, button:nth-child(8):hover, button:nth-child(12):hover, button:nth-child(16):hover {
+    background-color: #d4b3ff;
+}
+
+/* Animation for calculator entrance */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .calculator {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    #display {
+        font-size: 22px;
+        height: 50px;
+    }
+
+    button {
+        padding: 12px;
+        font-size: 18px;
+    }
+
+    button::after {
+        font-size: 16px;
+    }
+}
